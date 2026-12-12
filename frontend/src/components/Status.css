@@ -34,6 +34,11 @@
 	--status-text: var(--status-danger-text);
 }
 
+.status--finish {
+	--status-bg: var(--checker-20);
+	--status-text: var(--black);
+}
+
 .hide {
 	opacity: 0;
 }

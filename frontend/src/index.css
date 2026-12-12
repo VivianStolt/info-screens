@@ -23,6 +23,12 @@
 	--yellow: rgba(255, 186, 0, 1);
 	--yellow-30: rgba(255, 186, 0, 0.3);
 	--ochre: rgba(137, 104, 0, 1);
+	--checker: repeating-conic-gradient(var(--black) 0 25%, var(--white) 0 50%);
+	--checker-20: repeating-conic-gradient(
+		var(--black-20) 0 25%,
+		var(--white) 0 50%
+	);
+	--checker-size: 40% 40%;
 
 	--spacing: 4px;
 }
