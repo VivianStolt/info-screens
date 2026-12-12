@@ -104,6 +104,11 @@ function registerRaceControl(io, socket) {
 
 		io.to('public').emit('state:change', stateManager.getState());
 	});
+	onRequest(socket, 'race-control:setMode', (mode) => {
+		racecontrol.setMode(mode);
+
+		io.to('public').emit('state:change', stateManager.getState());
+	});
 }
 
 export { initConnections };

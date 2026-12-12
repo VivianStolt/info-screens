@@ -22,3 +22,20 @@ export function startRace(onTick) {
 		onTick();
 	}, 1000);
 }
+
+export function setMode(mode) {
+	const currentState = stateManager.getState();
+	if (currentState.raceStatus !== 'running') {
+		throw new Error(`The current race hasn't started.`);
+	}
+	if (currentState.raceMode === 'finish') {
+		throw new Error(`Race has already finished.`);
+	}
+	if (!['safe', 'hazard', 'danger', 'finish'].includes(mode)) {
+		throw new Error(`Not a flag.`);
+	}
+	if (mode === 'finish') {
+		clearInterval(timer);
+	}
+	stateManager.setMode(mode);
+}

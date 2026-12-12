@@ -78,3 +78,7 @@ export function tick() {
 export function finishRace() {
 	state.raceMode = 'finish';
 }
+
+export function setMode(mode) {
+	state.raceMode = mode;
+}
