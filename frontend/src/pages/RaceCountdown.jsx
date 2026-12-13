@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { FullscreenButton } from '../components/FullscreenButton.jsx';
 import { Text } from '../components/Text.jsx';
 import { formatTime } from '../config/utils.js';
 import { establishConnection, socket } from '../socket';
@@ -20,5 +21,10 @@ export const RaceCountdown = () => {
 		};
 	}, []);
 	const countDown = formatTime(state?.timeLeft);
-	return <Text Tag="h1">{countDown}</Text>;
+	return (
+		<>
+			<Text Tag="h1">{countDown}</Text>
+			<FullscreenButton />
+		</>
+	);
 };

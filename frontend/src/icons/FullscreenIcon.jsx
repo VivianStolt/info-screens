@@ -1,0 +1,16 @@
+export const FullscreenIcon = ({ className = '' }) => {
+	const classes = `icon ${className}`;
+	return (
+		<svg
+			className={classes}
+			aria-hidden="true"
+			xmlns="http://www.w3.org/2000/svg"
+			viewBox="0 0 24 24"
+		>
+			<path
+				d="M3,21V16H5v3H8v2H3Zm13,0V19h3V16h2v5H16ZM3,8V3H8V5H5V8H3ZM19,8V5H16V3h5V8H19Z"
+				fill="currentColor"
+			/>
+		</svg>
+	);
+};

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { establishConnection, socket } from '../socket';
 import './RaceFlags.css';
+import { FullscreenButton } from '../components/FullscreenButton';
 
 export const RaceFlags = () => {
 	const [state, setState] = useState(null);
@@ -22,6 +23,7 @@ export const RaceFlags = () => {
 			<span className="visually-hidden" aria-live="polite">
 				{state?.raceMode}
 			</span>
+			<FullscreenButton />
 		</main>
 	);
 };

@@ -3,6 +3,7 @@ import { Table } from '../components/Table.jsx';
 import { Text } from '../components/Text.jsx';
 import { establishConnection, socket } from '../socket';
 import './NextRace.css';
+import { FullscreenButton } from '../components/FullscreenButton.jsx';
 
 export const NextRace = () => {
 	const [state, setState] = useState(null);
@@ -68,6 +69,7 @@ export const NextRace = () => {
 			) : (
 				<Text Tag="p">No upcoming sessions</Text>
 			)}
+			<FullscreenButton />
 		</Text>
 	);
 };

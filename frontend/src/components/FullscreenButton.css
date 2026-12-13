@@ -1,0 +1,14 @@
+.fullscreen {
+	position: fixed;
+	z-index: 1000;
+}
+
+.fullscreen--top-right {
+	right: 32px;
+	top: 32px;
+}
+
+.fullscreen--bottom-left {
+	left: 32px;
+	bottom: 32px;
+}
