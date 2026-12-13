@@ -45,6 +45,11 @@ export const NextRace = () => {
 			{nextRace ? (
 				<>
 					<Text Tag="h3">{nextRace.name}</Text>
+					{state?.raceStatus === 'ended' && (
+						<Text Tag="p" role="status">
+							Proceed to the paddock
+						</Text>
+					)}
 					<Text Tag="div" className="next-race__tables">
 						<Table
 							variant="screen"

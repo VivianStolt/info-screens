@@ -104,7 +104,7 @@ The server accepts them only from a socket logged in to `/race-control`.
 | Event                     | Arguments | Allowed when                                             | What it does                                                                                                    |
 | ------------------------- | --------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `race-control:start`      | –         | `raceStatus` is not `running` and the queue is not empty | Moves `sessions[0]` to `currentSession`, sets `raceMode` to `safe`, `raceStatus` to `running`, starts the timer |
-| `race-control:setMode`    | `mode`    | `raceStatus` is `running` and `raceMode` is not `finish` | Changes `raceMode`                                                                                              |
+| `race-control:setMode`    | `mode`    | `raceStatus` is `running` and `raceMode` is not `finish` | Changes `raceMode` between `safe`, `hazard`, `danger`and `finish`. `finish`will stops the countdown timer       |
 | `race-control:endSession` | –         | `raceMode` is `finish`                                   | Sets `raceMode` to `danger`, `raceStatus` to `ended`                                                            |
 
 ### Events: server → all clients

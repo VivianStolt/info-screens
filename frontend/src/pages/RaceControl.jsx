@@ -44,9 +44,15 @@ export const RaceControl = () => {
 		});
 		setConfirm(null);
 	};
+	const handleEndSession = () => {
+		socket.emit('race-control:endSession', (response) => {
+			setError(response.error);
+		});
+		setConfirm(null);
+	};
 	const confirmations = {
 		startRace: {
-			question: 'Want to start a race?',
+			question: 'Want to start the race?',
 			description: 'This action cannot be undone. Please confirm to continue.',
 			onConfirm: handleStartSession,
 		},
@@ -54,6 +60,11 @@ export const RaceControl = () => {
 			question: 'Sure you want to finish the race?',
 			description: 'This action cannot be undone. Please confirm to continue.',
 			onConfirm: () => handleRaceMode('finish'),
+		},
+		endSession: {
+			question: 'Want to end the race?',
+			description: 'This action cannot be undone. Please confirm to continue.',
+			onConfirm: handleEndSession,
 		},
 	};
 	const currentConfirm = confirmations[confirm];
@@ -66,7 +77,6 @@ export const RaceControl = () => {
 			<Tile
 				key={mode}
 				role="radio"
-				className="tile"
 				selected={mode === raceMode}
 				onClick={onFlag}
 				disabled={raceMode === 'finish'}
@@ -78,6 +88,7 @@ export const RaceControl = () => {
 	return (
 		<main className="race-control">
 			<Text Tag="h1">{countDown}</Text>
+			<Status variant={raceMode} status={raceMode}></Status>
 			{state?.raceStatus !== 'running' ? (
 				<>
 					{nextRace ? (
@@ -110,13 +121,14 @@ export const RaceControl = () => {
 				</>
 			) : (
 				<>
-					<Status variant={raceMode} status={raceMode}></Status>
-					{state?.raceStatus === 'running' && (
-						<div role="radiogroup" aria-label="Race mode">
-							{statusButtons}
-						</div>
-					)}
-					<Button arialabel="End session" disabled>
+					<div role="radiogroup" aria-label="Race mode">
+						{statusButtons}
+					</div>
+					<Button
+						arialabel="End session"
+						disabled={raceMode !== 'finish'}
+						onClick={() => setConfirm('endSession')}
+					>
 						End Session
 					</Button>
 				</>
