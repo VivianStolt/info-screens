@@ -82,3 +82,8 @@ export function finishRace() {
 export function setMode(mode) {
 	state.raceMode = mode;
 }
+
+export function endSession() {
+	state.raceMode = 'danger';
+	state.raceStatus = 'ended';
+}

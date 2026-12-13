@@ -39,3 +39,11 @@ export function setMode(mode) {
 	}
 	stateManager.setMode(mode);
 }
+
+export function endSession() {
+	const currentState = stateManager.getState();
+	if (currentState.raceMode !== 'finish') {
+		throw new Error(`Race not finished`);
+	}
+	stateManager.endSession();
+}
