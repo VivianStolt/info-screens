@@ -33,7 +33,7 @@ function App() {
 							thisStation={'/race-control'}
 							onLoggedInStation={setLoggedInStation}
 						>
-							<RaceControl />
+							<RaceControl onLogOut={handleLogOut} />
 						</RequireLogin>
 					}
 				/>

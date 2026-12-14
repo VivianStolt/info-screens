@@ -5,21 +5,21 @@
 }
 
 .table--screen th {
-	padding: var(--space-8) var(--space-16);
-	border-bottom: 2px solid var(--accent);
-	font-size: var(--f-size-16);
+	padding: 0.5em 1em;
+	border-bottom: 0.12em solid var(--accent);
+	font-size: 1em;
 	text-align: start;
 }
 
 .table--screen td {
-	padding: var(--space-20) var(--space-16);
-	font-size: var(--f-size-32);
+	padding: 0.4em 0.4em;
+	font-size: 2.4em;
+	line-height: 1.45;
 	vertical-align: middle;
 }
 
-.table--screen th:first-child,
-.table--screen td:first-child {
-	width: 5rem;
+.table--screen th:first-child {
+	width: 5em;
 }
 
 .table--screen tbody tr:nth-child(odd) {
@@ -27,8 +27,8 @@
 }
 
 .table--screen .car-number {
-	width: 2.875rem;
-	height: 2.875rem;
+	width: 1.45em;
+	height: 1.45em;
 	color: var(--black);
-	font-size: var(--f-size-28);
+	font-size: 0.85em;
 }

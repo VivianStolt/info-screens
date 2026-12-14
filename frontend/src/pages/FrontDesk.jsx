@@ -30,7 +30,7 @@ export const FrontDesk = ({ onLogOut }) => {
 	};
 	const confirmations = {
 		delete: {
-			question: 'Delete post?',
+			question: 'Delete session?',
 			description: 'This cannot be undone',
 			onConfirm: handleRemoveSession,
 		},
@@ -80,9 +80,9 @@ export const FrontDesk = ({ onLogOut }) => {
 	};
 	return (
 		<main className="front-desk">
-			<header className="front-desk__top">
+			<header className="front-desk__top topbar">
 				<img
-					className="front-desk__logo"
+					className="topbar__logo"
 					src={logo}
 					alt="Beachside Racetrack"
 					width="192"

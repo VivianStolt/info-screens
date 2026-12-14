@@ -17,10 +17,18 @@
 	border-bottom: 4px solid var(--accent);
 }
 
+.race-control__header-right {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-8);
+	align-items: end;
+}
+
 .race-control__statuses {
 	display: flex;
 	flex-wrap: wrap;
 	gap: var(--space-4);
+	flex-direction: row;
 }
 
 .race-control__mode {
@@ -46,6 +54,13 @@
 	flex: 1;
 	gap: var(--space-8);
 	grid-auto-rows: minmax(8rem, 1fr);
+}
+
+.race-control__empty {
+	display: grid;
+	flex: 1;
+	place-items: center;
+	text-align: center;
 }
 
 .race-control__footer {

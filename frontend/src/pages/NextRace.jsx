@@ -3,9 +3,9 @@ import { Table } from '../components/Table.jsx';
 import { Text } from '../components/Text.jsx';
 import { establishConnection, socket } from '../socket';
 import './NextRace.css';
+import LapLineCrocodile from '../assets/Croco-Lap-Line.png';
+import CoroWaitingIcon from '../assets/Croco-waiting.png';
 import { FullscreenButton } from '../components/FullscreenButton.jsx';
-import { CoroWaitingIcon } from '../icons/CrocoWaitingIcon.jsx';
-import { LapLineCrocodile } from '../icons/LapLineCrocodile.jsx';
 
 export const NextRace = () => {
 	const [state, setState] = useState(null);
@@ -43,7 +43,8 @@ export const NextRace = () => {
 			render: (driver) => driver.name,
 		},
 	];
-	const isEnded = state?.raceStatus === 'ended';
+
+	const notStarted = state?.raceStatus !== 'running';
 	return (
 		<Text Tag="main" className="next-race theme-dark">
 			<Text Tag="h1" variant="subtitle">
@@ -78,18 +79,22 @@ export const NextRace = () => {
 							Tag="p"
 							variant="display"
 							role="status"
-							className={`next-race__message ${isEnded ? 'next-race__message--paddock' : ''}`}
+							className={`next-race__message ${notStarted ? 'next-race__message--paddock' : ''}`}
 						>
-							{isEnded ? 'Proceed to the paddock' : 'Prepare for your turn…'}
+							{notStarted ? 'Proceed to the paddock' : 'Prepare for your turn…'}
 						</Text>
 						<div className="next-race__mascot">
-							{isEnded ? <LapLineCrocodile /> : <CoroWaitingIcon />}
+							{notStarted ? (
+								<img src={LapLineCrocodile} alt="" />
+							) : (
+								<img src={CoroWaitingIcon} alt="" />
+							)}
 						</div>
 					</footer>
 				</>
 			) : (
-				<Text Tag="p" variant="lead">
-					No upcoming sessions
+				<Text Tag="p" variant="display" className="next-race__empty">
+					No upcoming races
 				</Text>
 			)}
 			<FullscreenButton />

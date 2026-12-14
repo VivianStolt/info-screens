@@ -183,6 +183,20 @@ label {
 	font-size: 2.5rem;
 }
 
+.topbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-16);
+}
+
+.topbar__logo {
+	display: block;
+	width: clamp(128px, 15vw, 192px);
+	height: auto;
+	margin-left: -1.3em;
+}
+
 .car-number {
 	display: inline-flex;
 	flex-shrink: 0;

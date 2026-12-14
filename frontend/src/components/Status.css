@@ -35,7 +35,7 @@
 }
 
 .status--finish {
-	--status-bg: var(--checker-20);
+	--status-bg: var(--lime);
 	--status-text: var(--black);
 }
 

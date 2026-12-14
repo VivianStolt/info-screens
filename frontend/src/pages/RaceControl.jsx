@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router';
 import { Button } from '../components/Button.jsx';
 import { ConfirmationDialog } from '../components/ConfirmationDialog.jsx';
 import { List } from '../components/List.jsx';
@@ -10,6 +11,7 @@ import { FLAGS } from '../config/constants.js';
 import { formatTime, handleStatus } from '../config/utils';
 import { socket } from '../socket';
 import './RaceControl.css';
+import { LogOutIcon } from '../icons/LogOutIcon';
 
 const FLAG_COLORS = {
 	safe: 'Green',
@@ -18,7 +20,12 @@ const FLAG_COLORS = {
 	finish: 'Chequered',
 };
 
-export const RaceControl = () => {
+export const RaceControl = ({ onLogOut }) => {
+	const navigate = useNavigate();
+	const handleLogOut = () => {
+		onLogOut();
+		navigate('/');
+	};
 	const [state, setState] = useState(null);
 	useEffect(() => {
 		const getState = (state) => {
@@ -75,6 +82,11 @@ export const RaceControl = () => {
 			description: 'This action cannot be undone. Please confirm to continue.',
 			onConfirm: handleEndSession,
 		},
+		logout: {
+			question: 'Are you sure you want to log out?',
+			description: 'You will be taken back to the staff login.',
+			onConfirm: handleLogOut,
+		},
 	};
 	const currentConfirm = confirmations[confirm];
 	const statusButtons = FLAGS.map((mode) => {
@@ -110,7 +122,15 @@ export const RaceControl = () => {
 						<>
 							<header className="race-control__header">
 								<SessionHeader session={nextRace} />
-								<div className="race-control__statuses">{statuses}</div>
+								<div className="race-control__header-right">
+									<Button
+										variant="ghost"
+										arialabel="Log out"
+										onClick={() => setConfirm('logout')}
+										icon={<LogOutIcon />}
+									/>
+									<div className="race-control__statuses">{statuses}</div>
+								</div>
 							</header>
 							<Text Tag="h2" variant="label">
 								Drivers to brief
@@ -130,7 +150,9 @@ export const RaceControl = () => {
 							/>
 						</>
 					) : (
-						<Text Tag="p">No upcoming sessions</Text>
+						<Text Tag="p" variant="display" className="race-control__empty">
+							No upcoming sessions
+						</Text>
 					)}
 					<div className="race-control__footer stack stack--sm">
 						<Button
@@ -201,7 +223,7 @@ export const RaceControl = () => {
 					</div>
 				</>
 			)}
-			<Status variant="danger" role="alert" hide status={error} />
+			<Status variant="danger" role="alert" status={error} />
 			<ConfirmationDialog
 				confirm={confirm}
 				question={currentConfirm?.question}

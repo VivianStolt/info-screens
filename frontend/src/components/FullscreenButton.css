@@ -16,11 +16,11 @@
 }
 
 .fullscreen--top-right {
-	right: 32px;
-	top: 32px;
+	right: 1em;
+	top: 1em;
 }
 
 .fullscreen--bottom-left {
-	left: 32px;
-	bottom: 32px;
+	left: 1em;
+	bottom: 1em;
 }
