@@ -128,13 +128,13 @@ A race day goes in this order: the Receptionist adds the sessions on Front Desk,
 
 ### Race Control (Safety Official)
 
-<img src="images/Race-Track-1.png" alt="Race Control before the race: the next session's drivers and the Start race button" width="320">
+<img src="images/Race-Track-Start.png" alt="Race Control before the race: the next session's drivers and the Start race button" width="320">
 
 1. Brief the drivers shown on the screen, then press **Start race** and confirm. The mode changes to Safe and the timer starts.
 
 | Safe                                                                                                                        | Hazard                                                                             | Danger                                                                             | Finish                                                                                                                 |
 | --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| <img src="images/Race-Track-2.png" alt="Race Control during the race in Safe mode with the four mode buttons" width="100%"> | <img src="images/Race-Track-4.png" alt="Race Control in Hazard mode" width="100%"> | <img src="images/Race-Track-3.png" alt="Race Control in Danger mode" width="100%"> | <img src="images/Race-Track-5.png" alt="Race Control in Finish mode with the End session button enabled" width="100%"> |
+| <img src="images/Race-Track-Safe.png" alt="Race Control during the race in Safe mode with the four mode buttons" width="100%"> | <img src="images/Race-Track-Hazard.png" alt="Race Control in Hazard mode" width="100%"> | <img src="images/Race-Track-Danger.png" alt="Race Control in Danger mode" width="100%"> | <img src="images/Race-Track-Finish.png" alt="Race Control in Finish mode with the End session button enabled" width="100%"> |
 
 2. Change the mode with the mode buttons: **Safe**, **Hazard**, **Danger** or **Finish**. **Danger** changes immediately, without confirmation, because in an emergency every second counts.
 3. **Finish** asks for confirmation and cannot be undone. When the timer reaches zero, the mode changes to Finish automatically.
