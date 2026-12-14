@@ -1,14 +1,61 @@
 .next-race {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-32);
 	box-sizing: border-box;
 	width: 100%;
 	min-height: 100svh;
-	padding: var(--space-16);
+	padding: var(--space-32);
+	overflow: hidden;
 	background: var(--bg);
 	color: var(--text);
 }
 
 .next-race__tables {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
 	gap: var(--space-16);
+	align-items: start;
+}
+
+.next-race__footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: var(--space-16) var(--space-32);
+	margin-top: auto;
+	padding-right: clamp(8rem, 16vw, 15rem);
+}
+
+.next-race__session {
+	font-size: var(--f-size-32);
+	font-weight: 700;
+	line-height: 1.1;
+}
+
+.next-race__message {
+	--text-size: clamp(var(--f-size-28), 3vw, 2.75rem);
+}
+
+.next-race__message--paddock {
+	padding: var(--space-8) var(--space-16);
+	border: 3px solid var(--transparent);
+	border-radius: var(--radius-8);
+	background:
+		linear-gradient(var(--bg), var(--bg)) padding-box,
+		var(--accent-gradient) border-box;
+}
+
+.next-race__mascot {
+	position: absolute;
+	right: var(--space-32);
+	bottom: 0;
+	width: clamp(8rem, 14vw, 13rem);
+}
+
+.next-race__mascot svg {
+	display: block;
+	width: 100%;
+	height: auto;
 }

@@ -1,4 +1,6 @@
 .flag {
+	--text: var(--black-60);
+
 	position: fixed;
 	inset: 0;
 }
@@ -16,6 +18,13 @@
 }
 
 .flag--finish {
+	--text: var(--black);
+
 	background-image: var(--checker);
 	background-size: var(--checker-size);
+}
+
+.flag--finish .btn.fullscreen {
+	--btn-bg: var(--white);
+	--btn-bg-hover: var(--grey);
 }

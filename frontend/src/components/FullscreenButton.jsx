@@ -18,6 +18,7 @@ export const FullscreenButton = ({ position = 'top-right' }) => {
 	return (
 		<Button
 			className={classes}
+			size="sm"
 			onClick={enterFullscreen}
 			icon={<FullscreenIcon />}
 		>
