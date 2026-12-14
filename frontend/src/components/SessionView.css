@@ -73,19 +73,6 @@
 	gap: var(--space-8);
 }
 
-.car-number {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 38px;
-	height: 38px;
-	border-radius: var(--radius-pill);
-	background: var(--accent);
-	color: var(--green);
-	font-size: var(--f-size-20);
-	font-weight: 700;
-}
-
 .driver {
 	box-sizing: border-box;
 	width: 100%;

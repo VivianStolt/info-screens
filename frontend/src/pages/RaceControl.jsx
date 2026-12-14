@@ -2,12 +2,21 @@ import { useEffect, useState } from 'react';
 import { Button } from '../components/Button.jsx';
 import { ConfirmationDialog } from '../components/ConfirmationDialog.jsx';
 import { List } from '../components/List.jsx';
+import { SessionHeader } from '../components/SessionHeader.jsx';
 import { Status } from '../components/Status.jsx';
 import { Text } from '../components/Text.jsx';
 import { Tile } from '../components/Tile.jsx';
 import { FLAGS } from '../config/constants.js';
 import { formatTime, handleStatus } from '../config/utils';
 import { socket } from '../socket';
+import './RaceControl.css';
+
+const FLAG_COLORS = {
+	safe: 'Green',
+	hazard: 'Yellow',
+	danger: 'Red',
+	finish: 'Chequered',
+};
 
 export const RaceControl = () => {
 	const [state, setState] = useState(null);
@@ -80,21 +89,32 @@ export const RaceControl = () => {
 				selected={mode === raceMode}
 				onClick={onFlag}
 				disabled={raceMode === 'finish'}
+				align="center"
+				className={`mode--${mode}`}
 			>
-				{mode}
+				<Text Tag="span" variant="heading">
+					{mode}
+				</Text>
+				<Text Tag="span" variant="caption">
+					{FLAG_COLORS[mode]}
+				</Text>
+				{mode === raceMode && <Status variant={mode} status="Active" />}
 			</Tile>
 		);
 	});
 	return (
-		<main className="race-control">
-			<Text Tag="h1">{countDown}</Text>
-			<Status variant={raceMode} status={raceMode}></Status>
+		<main className="race-control card stack">
 			{state?.raceStatus !== 'running' ? (
 				<>
 					{nextRace ? (
 						<>
-							<Text Tag="h3">{nextRace.name}</Text>
-							{statuses}
+							<header className="race-control__header">
+								<SessionHeader session={nextRace} />
+								<div className="race-control__statuses">{statuses}</div>
+							</header>
+							<Text Tag="h2" variant="label">
+								Drivers to brief
+							</Text>
 							<List
 								variant="drivers"
 								list={nextRace.drivers}
@@ -112,25 +132,73 @@ export const RaceControl = () => {
 					) : (
 						<Text Tag="p">No upcoming sessions</Text>
 					)}
-					<Button
-						arialabel="Start race"
-						onClick={() => setConfirm('startRace')}
-					>
-						Start race
-					</Button>
+					<div className="race-control__footer stack stack--sm">
+						<Button
+							arialabel="Start race"
+							fill
+							onClick={() => setConfirm('startRace')}
+						>
+							Start race
+						</Button>
+						<Text Tag="p" variant="caption">
+							Press after the drivers have been briefed
+						</Text>
+					</div>
 				</>
 			) : (
 				<>
-					<div role="radiogroup" aria-label="Race mode">
+					<header className="race-control__header">
+						<Text Tag="h2" variant="subtitle">
+							{state?.currentSession?.name}
+						</Text>
+						<div className="race-control__statuses">
+							{raceMode === 'finish' ? (
+								<>
+									<Status status="Race finished" />
+									<Status status="Cars returning to pit lane" />
+								</>
+							) : (
+								<Status status="Race in progress" />
+							)}
+						</div>
+					</header>
+					<section className={`race-control__mode mode--${raceMode}`}>
+						<div>
+							<Text Tag="h2" variant="label">
+								Current mode
+							</Text>
+							<Text Tag="p" variant="title" className="race-control__mode-name">
+								{raceMode}
+							</Text>
+						</div>
+						<Text Tag="p" variant="title" className="race-control__time">
+							<span className="visually-hidden">Time left </span>
+							{countDown}
+						</Text>
+					</section>
+					<Text Tag="h2" variant="label">
+						Change race mode
+					</Text>
+					<div
+						className="race-control__modes tile-grid tile-grid--2"
+						role="radiogroup"
+						aria-label="Race mode"
+					>
 						{statusButtons}
 					</div>
-					<Button
-						arialabel="End session"
-						disabled={raceMode !== 'finish'}
-						onClick={() => setConfirm('endSession')}
-					>
-						End Session
-					</Button>
+					<div className="race-control__footer stack stack--sm">
+						<Button
+							arialabel="End session"
+							fill
+							disabled={raceMode !== 'finish'}
+							onClick={() => setConfirm('endSession')}
+						>
+							End Session
+						</Button>
+						<Text Tag="p" variant="caption">
+							Press when all cars are back in the pit lane
+						</Text>
+					</div>
 				</>
 			)}
 			<Status variant="danger" role="alert" hide status={error} />

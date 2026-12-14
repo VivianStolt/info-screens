@@ -4,6 +4,8 @@ import { Text } from '../components/Text.jsx';
 import { establishConnection, socket } from '../socket';
 import './NextRace.css';
 import { FullscreenButton } from '../components/FullscreenButton.jsx';
+import { CoroWaitingIcon } from '../icons/CrocoWaitingIcon.jsx';
+import { LapLineCrocodile } from '../icons/LapLineCrocodile.jsx';
 
 export const NextRace = () => {
 	const [state, setState] = useState(null);
@@ -41,16 +43,14 @@ export const NextRace = () => {
 			render: (driver) => driver.name,
 		},
 	];
+	const isEnded = state?.raceStatus === 'ended';
 	return (
 		<Text Tag="main" className="next-race theme-dark">
+			<Text Tag="h1" variant="subtitle">
+				Drivers for the next race
+			</Text>
 			{nextRace ? (
 				<>
-					<Text Tag="h3">{nextRace.name}</Text>
-					{state?.raceStatus === 'ended' && (
-						<Text Tag="p" role="status">
-							Proceed to the paddock
-						</Text>
-					)}
 					<Text Tag="div" className="next-race__tables">
 						<Table
 							variant="screen"
@@ -65,9 +65,32 @@ export const NextRace = () => {
 							getRowKey={(driver) => driver.car}
 						/>
 					</Text>
+					<footer className="next-race__footer">
+						<div>
+							<Text Tag="p" variant="label">
+								Next race
+							</Text>
+							<Text Tag="p" className="next-race__session">
+								{nextRace.name}
+							</Text>
+						</div>
+						<Text
+							Tag="p"
+							variant="display"
+							role="status"
+							className={`next-race__message ${isEnded ? 'next-race__message--paddock' : ''}`}
+						>
+							{isEnded ? 'Proceed to the paddock' : 'Prepare for your turn…'}
+						</Text>
+						<div className="next-race__mascot">
+							{isEnded ? <LapLineCrocodile /> : <CoroWaitingIcon />}
+						</div>
+					</footer>
 				</>
 			) : (
-				<Text Tag="p">No upcoming sessions</Text>
+				<Text Tag="p" variant="lead">
+					No upcoming sessions
+				</Text>
 			)}
 			<FullscreenButton />
 		</Text>

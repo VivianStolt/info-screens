@@ -1,0 +1,18 @@
+.race-countdown {
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 100svh;
+	background: var(--white);
+	color: var(--black);
+}
+
+.race-countdown__time {
+	margin: 0;
+	font-size: min(32vw, 70svh);
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.03em;
+	font-variant-numeric: tabular-nums;
+}

@@ -3,6 +3,7 @@ import { FullscreenButton } from '../components/FullscreenButton.jsx';
 import { Text } from '../components/Text.jsx';
 import { formatTime } from '../config/utils.js';
 import { establishConnection, socket } from '../socket';
+import './RaceCountdown.css';
 
 export const RaceCountdown = () => {
 	const [state, setState] = useState(null);
@@ -22,9 +23,12 @@ export const RaceCountdown = () => {
 	}, []);
 	const countDown = formatTime(state?.timeLeft);
 	return (
-		<>
-			<Text Tag="h1">{countDown}</Text>
+		<main className="race-countdown">
+			<Text Tag="h1" className="race-countdown__time">
+				<span className="visually-hidden">Time left </span>
+				{countDown}
+			</Text>
 			<FullscreenButton />
-		</>
+		</main>
 	);
 };

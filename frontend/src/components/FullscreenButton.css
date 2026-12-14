@@ -1,6 +1,18 @@
-.fullscreen {
+.btn.fullscreen {
+	--btn-bg: var(--transparent);
+	--btn-bg-hover: var(--white-15);
+	--btn-text: var(--text);
+	--btn-text-hover: var(--text);
+	--btn-border: var(--text);
+
 	position: fixed;
 	z-index: 1000;
+}
+
+.theme-dark .btn.fullscreen {
+	--btn-text: var(--accent);
+	--btn-text-hover: var(--accent);
+	--btn-border: var(--accent);
 }
 
 .fullscreen--top-right {
