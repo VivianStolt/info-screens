@@ -105,3 +105,31 @@
 - **Kept:** nothing
 - **Rejected:** gave stricter syntax that is unnecessary and some random tips that were out of scope
   }
+
+### AI addition: Race Announcer
+
+- **Who:** Vivian {
+
+#### Race Announcer (`announcer/`)
+
+The AI addition is exempt from the Module 2 AI limits. Claude wrote the code, I made the decisions and tested it.
+
+- **Asked:** ideas for a small, useful AI addition.
+- **Kept:** idea A, a spoken race announcer for drivers who do not watch the screens.
+- **Rejected:** a Safety Official incident report and natural-language driver input for Front Desk.
+
+- **Asked:** a plan before coding, and a branch `feat/ai-announcer`.
+- **Kept:** a separate program in its own folder, connected as a public screen, so the base project stays unchanged; Danger always spoken immediately with a fixed phrase, never waiting for the AI; English announcements.
+
+- **Asked:** write the announcer.
+- **Kept:**
+  - announces only when `raceStatus` or `raceMode` changes, not every second
+  - a queue, so announcements never overlap; Danger interrupts the queue
+  - fixed phrases as a fallback when the AI is not available
+  - the text goes to the speech program through stdin, so a driver name can never run as a command
+- **Rejected:** the Claude API. It needs paid credits (minimum $5), so we switched to Ollama, a free AI model that runs on my own computer (`llama3.2:3b`). Bonus: driver names never leave the computer.
+
+- **Asked:** support for Linux and Windows, because school uses Ubuntu and I have Windows at home.
+- **Kept:** `espeak-ng` on Linux and PowerShell speech on Windows, chosen by `process.platform`.
+
+}
