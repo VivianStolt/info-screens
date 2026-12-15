@@ -49,6 +49,7 @@ export const FrontDesk = ({ onLogOut }) => {
 		};
 
 		socket.on('state:change', getSessions);
+		socket.emit('state:get');
 
 		return () => {
 			socket.off('state:change', getSessions);
