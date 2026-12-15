@@ -1,9 +1,9 @@
 import path from 'node:path';
 
 export const USAGE_GUIDE = `
-	export RECEPTIONIST_KEY=<your-key>\n
-	export OBSERVER_KEY=<your-key>\n
-	export SAFETY_KEY=<your-key>\n
+	export RECEPTIONIST_KEY=<your-key>
+	export OBSERVER_KEY=<your-key>
+	export SAFETY_KEY=<your-key>
 	npm start`;
 
 export const WRONG_KEY_DELAY_MS = 500;
