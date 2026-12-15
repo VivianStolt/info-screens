@@ -1,5 +1,6 @@
 import { ACCESS_KEYS, WRONG_KEY_DELAY_MS } from '../config/constants.js';
 import * as frontdesk from '../controllers/frontdesk.js';
+import * as laplinetracker from '../controllers/laplinetracker.js';
 import * as racecontrol from '../controllers/racecontrol.js';
 import * as stateManager from '../state.js';
 import { authenticate } from './auth.js';
@@ -20,7 +21,7 @@ function initConnections(io) {
 			socket.emit('state:change', stateManager.getState());
 		});
 
-		socket.on('setupConnection', () => {
+		socket.on('setupConnection', (station) => {
 			setupConnection(io, socket);
 		});
 
@@ -29,7 +30,8 @@ function initConnections(io) {
 }
 
 function setupConnection(io, socket) {
-	const station = socket.handshake.auth?.station;
+	const station = socket?.handshake.auth?.station;
+	console.log(`[SERVER]: ${socket.id} is trying to connect to ${station}...`);
 
 	if (typeof station !== 'string') return;
 
@@ -43,6 +45,9 @@ function setupConnection(io, socket) {
 			break;
 		case '/race-control':
 			registerRaceControl(io, socket);
+			break;
+		case '/lap-line-tracker':
+			registerLapLineTracker(io, socket);
 			break;
 	}
 
@@ -91,6 +96,14 @@ function registerFrontDesk(io, socket) {
 
 	onRequest(socket, 'front-desk:editDriver', (sessionId, driverId, newName) => {
 		frontdesk.editDriver(sessionId, driverId, newName);
+
+		io.to('public').emit('state:change', stateManager.getState());
+	});
+}
+
+function registerLapLineTracker(io, socket) {
+	onRequest(socket, 'lap-line-tracker:addLap', (driverId) => {
+		laplinetracker.addLap(driverId);
 
 		io.to('public').emit('state:change', stateManager.getState());
 	});

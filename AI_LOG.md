@@ -104,6 +104,13 @@
 - **Asked:** about try catch block in socket event handler
 - **Kept:** nothing
 - **Rejected:** gave stricter syntax that is unnecessary and some random tips that were out of scope
+
+#### 6. Frontend
+
+- **Asked:** about how React works and how to use existing components in new front features
+- **Kept:** a plethora of new concepts for the frontal cortex
+- **Rejected:** bad ideas
+
   }
 
 ### AI addition: Race Announcer
