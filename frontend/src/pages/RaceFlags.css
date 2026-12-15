@@ -1,0 +1,30 @@
+.flag {
+	--text: var(--black-60);
+
+	position: fixed;
+	inset: 0;
+}
+
+.flag--safe {
+	background-color: var(--green);
+}
+
+.flag--hazard {
+	background-color: var(--yellow);
+}
+
+.flag--danger {
+	background-color: var(--red);
+}
+
+.flag--finish {
+	--text: var(--black);
+
+	background-image: var(--checker);
+	background-size: var(--checker-size);
+}
+
+.flag--finish .btn.fullscreen {
+	--btn-bg: var(--white);
+	--btn-bg-hover: var(--grey);
+}

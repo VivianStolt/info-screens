@@ -8,6 +8,9 @@ export const SessionCard = ({
 	onSelect,
 	status,
 }) => {
+	const statuses = status(session.id)?.map((status) => (
+		<Status key={status.id} status={status.status} />
+	));
 	return (
 		<Tile
 			role="tab"
@@ -17,7 +20,7 @@ export const SessionCard = ({
 			onClick={() => onSelect(session.id)}
 		>
 			<SessionHeader session={session} size="sm" />
-			<Status status={status(session.id)} />
+			{statuses}
 		</Tile>
 	);
 };

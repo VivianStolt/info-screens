@@ -1,6 +1,10 @@
+import { RACE_DURATION_MS } from './config/constants.js';
+
 const state = {
-	raceMode: 'safe',
+	raceMode: 'danger',
 	timeLeft: 0,
+	raceStatus: 'waiting',
+	currentSession: null,
 	sessions: [],
 };
 
@@ -58,4 +62,28 @@ export function getDriverById(sessionId, driverId) {
 	}
 
 	return session.drivers[driverIndex];
+}
+
+export function startRace() {
+	state.currentSession = state.sessions.shift();
+	state.raceMode = 'safe';
+	state.raceStatus = 'running';
+	state.timeLeft = RACE_DURATION_MS;
+}
+
+export function tick() {
+	state.timeLeft = Math.max(0, state.timeLeft - 1000);
+}
+
+export function finishRace() {
+	state.raceMode = 'finish';
+}
+
+export function setMode(mode) {
+	state.raceMode = mode;
+}
+
+export function endSession() {
+	state.raceMode = 'danger';
+	state.raceStatus = 'ended';
 }

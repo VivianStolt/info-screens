@@ -1,5 +1,6 @@
 import { ACCESS_KEYS, WRONG_KEY_DELAY_MS } from '../config/constants.js';
 import * as frontdesk from '../controllers/frontdesk.js';
+import * as racecontrol from '../controllers/racecontrol.js';
 import * as stateManager from '../state.js';
 import { authenticate } from './auth.js';
 
@@ -15,11 +16,8 @@ function initConnections(io) {
 
 	io.on('connection', (socket) => {
 		socket.join('public');
-
-		socket.on('error', (err) => {
-			if (err && err.message === 'unauthorized') {
-				socket.disconnect();
-			}
+		onRequest(socket, 'state:get', () => {
+			io.to('public').emit('state:change', stateManager.getState());
 		});
 
 		socket.on('setupConnection', () => {
@@ -35,13 +33,16 @@ function setupConnection(io, socket) {
 
 	if (typeof station !== 'string') return;
 
-	if (!Object.hasOwn(ACCESS_KEYS, station)) {
+	if (Object.hasOwn(ACCESS_KEYS, station)) {
 		socket.join('private');
 	}
 
 	switch (station) {
 		case '/front-desk':
 			registerFrontDesk(io, socket);
+			break;
+		case '/race-control':
+			registerRaceControl(io, socket);
 			break;
 	}
 
@@ -64,9 +65,6 @@ function onRequest(socket, event, handler) {
 }
 
 function registerFrontDesk(io, socket) {
-	onRequest(socket, 'state:get', () => {
-		io.to('public').emit('state:change', stateManager.getState());
-	});
 	onRequest(socket, 'front-desk:addSession', () => {
 		frontdesk.addSession();
 
@@ -93,6 +91,26 @@ function registerFrontDesk(io, socket) {
 
 	onRequest(socket, 'front-desk:editDriver', (sessionId, driverId, newName) => {
 		frontdesk.editDriver(sessionId, driverId, newName);
+
+		io.to('public').emit('state:change', stateManager.getState());
+	});
+}
+
+function registerRaceControl(io, socket) {
+	onRequest(socket, 'race-control:start', () => {
+		racecontrol.startRace(() =>
+			io.to('public').emit('state:change', stateManager.getState()),
+		);
+
+		io.to('public').emit('state:change', stateManager.getState());
+	});
+	onRequest(socket, 'race-control:setMode', (mode) => {
+		racecontrol.setMode(mode);
+
+		io.to('public').emit('state:change', stateManager.getState());
+	});
+	onRequest(socket, 'race-control:endSession', () => {
+		racecontrol.endSession();
 
 		io.to('public').emit('state:change', stateManager.getState());
 	});

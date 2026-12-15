@@ -2,10 +2,12 @@
 	--white: rgba(255, 255, 255, 1);
 	--white-40: rgba(255, 255, 255, 0.4);
 	--white-15: rgba(255, 255, 255, 0.15);
+	--white-5: rgba(255, 255, 255, 0.05);
 	--transparent: rgba(255, 255, 255, 0);
 	--grey: rgba(241, 241, 241, 1);
 	--black: rgba(26, 26, 26, 1);
 	--black-80: rgba(26, 26, 26, 0.8);
+	--black-60: rgba(26, 26, 26, 0.6);
 	--black-20: rgba(26, 26, 26, 0.2);
 	--black-5: rgba(26, 26, 26, 0.05);
 	--lime: rgba(197, 235, 87, 1);
@@ -22,6 +24,12 @@
 	--yellow: rgba(255, 186, 0, 1);
 	--yellow-30: rgba(255, 186, 0, 0.3);
 	--ochre: rgba(137, 104, 0, 1);
+	--checker: repeating-conic-gradient(var(--black) 0 25%, var(--white) 0 50%);
+	--checker-20: repeating-conic-gradient(
+		var(--black-20) 0 25%,
+		var(--white) 0 50%
+	);
+	--checker-size: 40% 40%;
 
 	--spacing: 4px;
 }
@@ -34,6 +42,7 @@
 	--card-bg: var(--white);
 	--accent: var(--lime);
 	--accent-bg: var(--lime-10);
+	--row-stripe: var(--accent-bg);
 	--accent-gradient: linear-gradient(
 		90deg,
 		var(--lime) 0%,
@@ -100,6 +109,7 @@
 	--card-bg: var(--white-15);
 	--accent: var(--lime);
 	--accent-bg: var(--lime-10);
+	--row-stripe: var(--white-5);
 }
 
 body {
@@ -173,6 +183,34 @@ label {
 	font-size: 2.5rem;
 }
 
+.topbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-16);
+}
+
+.topbar__logo {
+	display: block;
+	width: clamp(128px, 15vw, 192px);
+	height: auto;
+	margin-left: -1.3em;
+}
+
+.car-number {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	border-radius: var(--radius-pill);
+	background: var(--accent);
+	color: var(--green);
+	font-size: var(--f-size-20);
+	font-weight: 700;
+}
+
 .fill {
 	width: 100%;
 }
@@ -192,6 +230,24 @@ label {
 	padding: var(--space-24);
 	border-radius: var(--radius-24);
 	background: var(--card-bg);
+}
+
+.mode--safe {
+	--mode: var(--green);
+}
+
+.mode--hazard {
+	--mode: var(--yellow);
+	--mode-text: var(--ochre);
+}
+
+.mode--danger {
+	--mode: var(--red);
+}
+
+.mode--finish {
+	--mode: var(--black);
+	--mode-bg: var(--checker-20) 0 0 / 5.5rem 5.5rem;
 }
 
 .visually-hidden {
