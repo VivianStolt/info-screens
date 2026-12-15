@@ -1,9 +1,9 @@
 .tile {
 	--tile-bg: var(--card-bg);
 	--tile-bg-hover: var(--black-5);
-	--tile-bg-selected: var(--tile-bg);
+	--tile-bg-selected: var(--mode-bg, var(--card-bg));
 	--tile-border: var(--border);
-	--tile-border-selected: var(--accent);
+	--tile-border-selected: var(--mode, var(--accent));
 	--tile-text: var(--text);
 	--tile-padding: var(--space-16);
 	--tile-radius: var(--radius-16);
@@ -52,6 +52,10 @@
 	opacity: 0.5;
 }
 
+.tile--selected:disabled {
+	opacity: 1;
+}
+
 .tile--align-start {
 	align-items: flex-start;
 	text-align: start;
@@ -96,6 +100,10 @@
 	display: grid;
 	gap: var(--space-24);
 	grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+}
+
+.tile-grid--2 {
+	grid-template-columns: repeat(2, 1fr);
 }
 
 .tile-min {

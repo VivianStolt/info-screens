@@ -1,11 +1,25 @@
-import { ACCESS_KEYS } from '../config/constants.js';
+import { ACCESS_KEYS, WRONG_KEY_DELAY_MS } from '../config/constants.js';
 import * as frontdesk from '../controllers/frontdesk.js';
 import * as laplinetracker from '../controllers/laplinetracker.js';
+import * as racecontrol from '../controllers/racecontrol.js';
 import * as stateManager from '../state.js';
+import { authenticate } from './auth.js';
 
 function initConnections(io) {
+	io.use(async (socket, next) => {
+		if (authenticate(socket)) {
+			return next();
+		}
+
+		await new Promise((resolve) => setTimeout(resolve, WRONG_KEY_DELAY_MS));
+		return next(new Error('unauthorized'));
+	});
+
 	io.on('connection', (socket) => {
 		socket.join('public');
+		onRequest(socket, 'state:get', () => {
+			io.to('public').emit('state:change', stateManager.getState());
+		});
 
 		registerFrontDesk(io, socket);
 		registerLapLineTracker(io, socket);
@@ -18,12 +32,24 @@ function initConnections(io) {
 	});
 }
 
-function setupConnection(socket, station) {
-	if (station in ACCESS_KEYS) {
+function setupConnection(io, socket) {
+	const station = socket.handshake.auth?.station;
+
+	if (typeof station !== 'string') return;
+
+	if (Object.hasOwn(ACCESS_KEYS, station)) {
 		socket.join('private');
 	}
 
-	socket.data = { station: station };
+	switch (station) {
+		case '/front-desk':
+			registerFrontDesk(io, socket);
+			break;
+		case '/race-control':
+			registerRaceControl(io, socket);
+			break;
+	}
+
 	console.log(`[SERVER]: ${socket.id} connected to ${station}`);
 }
 
@@ -77,6 +103,26 @@ function registerFrontDesk(io, socket) {
 function registerLapLineTracker(io, socket) {
 	onRequest(socket, 'laplinetracker:addLap', (driverId) => {
 		laplinetracker.addLap(driverId);
+
+		io.to('public').emit('state:change', stateManager.getState());
+	});
+}
+
+function registerRaceControl(io, socket) {
+	onRequest(socket, 'race-control:start', () => {
+		racecontrol.startRace(() =>
+			io.to('public').emit('state:change', stateManager.getState()),
+		);
+
+		io.to('public').emit('state:change', stateManager.getState());
+	});
+	onRequest(socket, 'race-control:setMode', (mode) => {
+		racecontrol.setMode(mode);
+
+		io.to('public').emit('state:change', stateManager.getState());
+	});
+	onRequest(socket, 'race-control:endSession', () => {
+		racecontrol.endSession();
 
 		io.to('public').emit('state:change', stateManager.getState());
 	});

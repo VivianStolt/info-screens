@@ -1,0 +1,34 @@
+.table--screen {
+	width: 100%;
+	border-collapse: collapse;
+	color: var(--text);
+}
+
+.table--screen th {
+	padding: 0.5em 1em;
+	border-bottom: 0.12em solid var(--accent);
+	font-size: 1em;
+	text-align: start;
+}
+
+.table--screen td {
+	padding: 0.4em 0.4em;
+	font-size: 2.4em;
+	line-height: 1.45;
+	vertical-align: middle;
+}
+
+.table--screen th:first-child {
+	width: 5em;
+}
+
+.table--screen tbody tr:nth-child(odd) {
+	background: var(--row-stripe);
+}
+
+.table--screen .car-number {
+	width: 1.45em;
+	height: 1.45em;
+	color: var(--black);
+	font-size: 0.85em;
+}

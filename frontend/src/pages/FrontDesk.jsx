@@ -11,6 +11,7 @@ import { Toast } from '../components/Toast.jsx';
 import { PlusIcon } from '../icons/PlusIcon.jsx';
 import { socket } from '../socket.js';
 import './FrontDesk.css';
+import { handleStatus } from '../config/utils';
 
 export const FrontDesk = ({ onLogOut }) => {
 	const navigate = useNavigate();
@@ -76,17 +77,11 @@ export const FrontDesk = ({ onLogOut }) => {
 	const handleEditDriver = (driverID, newName) => {
 		socket.emit('front-desk:editDriver', selectedSessionId, driverID, newName);
 	};
-	const handleStatus = (sessionID) => {
-		if (sessions[0].id === sessionID) {
-			return 'Next';
-		}
-		return '';
-	};
 	return (
 		<main className="front-desk">
-			<header className="front-desk__top">
+			<header className="front-desk__top topbar">
 				<img
-					className="front-desk__logo"
+					className="topbar__logo"
 					src={logo}
 					alt="Beachside Racetrack"
 					width="192"
@@ -128,10 +123,11 @@ export const FrontDesk = ({ onLogOut }) => {
 					className="session-tabs"
 					role="tablist"
 					list={sessions}
+					getKey={(session) => session.id}
 					renderItem={(s) => (
 						<SessionCard
 							session={s}
-							status={handleStatus}
+							status={(stat) => handleStatus(sessions, stat)}
 							selected={s.id === selectedSessionId}
 							onSelect={setSelectedSessionId}
 						/>

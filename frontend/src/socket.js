@@ -6,9 +6,14 @@ export const socket = io({
 	autoConnect: false,
 });
 
-export function establishConnection(station) {
+export function establishConnection(station, accessKey) {
+	socket.auth = {
+		station: station,
+		accessKey: accessKey,
+	};
+
 	const join = () => {
-		socket.emit('setupConnection', station);
+		socket.emit('setupConnection');
 	};
 
 	if (socket.connected) {

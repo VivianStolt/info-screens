@@ -34,7 +34,7 @@ export const LoginForm = ({ onLoggedInStation, thisStation = null }) => {
 			onLoggedInStation(station);
 			navigate(station);
 
-			establishConnection(station);
+			establishConnection(station, formAccessKey);
 		}
 
 		setError(getLoginError(response.status));

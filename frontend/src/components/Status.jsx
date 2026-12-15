@@ -3,7 +3,7 @@ import './Status.css';
 /**
  * @param {object} props
  * @param {import('react').ReactNode} props.status
- * @param {'default' | 'safe' | 'hazard' | 'danger'} [props.variant]
+ * @param {'default' | import('../config/constants.js').RaceMode} [props.variant]
  * @param {string} [props.className]
  * @param {string} [props.role]
  * @param {boolean} [props.hide]
