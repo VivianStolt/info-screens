@@ -12,6 +12,7 @@ import './Input.css';
  * @param {'text' | 'password' | 'email' | 'tel' | 'url' | 'search' | 'radio'} [props.type]
  * @param {string} [props.value]
  * @param {boolean} [props.checked]
+ * @param {number} [props.maxLength]
  * @param {import('react').ReactNode} [props.icon]
  */
 export const Input = ({
@@ -24,6 +25,7 @@ export const Input = ({
 	placeholder,
 	value,
 	checked = false,
+	maxLength,
 	icon = null,
 }) => {
 	const classes = `input input--${variant} ${className}`;
@@ -35,6 +37,7 @@ export const Input = ({
 				value={value}
 				defaultChecked={checked}
 				placeholder={placeholder}
+				maxLength={maxLength}
 			/>
 			{icon}
 			<Text Tag="span" className={hideLabel ? 'visually-hidden' : ''}>

@@ -1,15 +1,12 @@
 import { Driver, Session } from '../models/sessions.js';
 import * as stateManager from '../state.js';
 
+let lastSessionId = 0;
+
 export function addSession() {
-	const currentState = stateManager.getState();
-	let newIndex = 1;
+	lastSessionId++;
 
-	if (currentState.sessions.length > 0) {
-		newIndex = currentState.sessions[currentState.sessions.length - 1].id + 1;
-	}
-
-	const session = new Session(newIndex);
+	const session = new Session(lastSessionId);
 	stateManager.addSession(session);
 }
 
@@ -95,7 +92,7 @@ export function editDriver(sessionId, driverId, newName) {
 
 	newName = newName.trim();
 
-	const nameErr = validateName(newName, session);
+	const nameErr = validateName(newName, session, driver);
 	if (nameErr) {
 		throw new Error(`Invalid name: "${newName}": ${nameErr}`);
 	}
@@ -124,14 +121,16 @@ function getNextFreeCar(drivers) {
 	return IDs.length + 1;
 }
 
-function validateName(name, session) {
+function validateName(name, session, editedDriver = null) {
 	if (name.length === 0) {
 		return 'Name cannot be empty';
 	}
 
 	if (
 		session.drivers.find(
-			(driver) => driver.name.toLowerCase() === name.toLowerCase(),
+			(driver) =>
+				driver !== editedDriver &&
+				driver.name.toLowerCase() === name.toLowerCase(),
 		)
 	) {
 		return 'Duplicate name';

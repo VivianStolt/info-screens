@@ -17,7 +17,7 @@ function initConnections(io) {
 	io.on('connection', (socket) => {
 		socket.join('public');
 		onRequest(socket, 'state:get', () => {
-			io.to('public').emit('state:change', stateManager.getState());
+			socket.emit('state:change', stateManager.getState());
 		});
 
 		socket.on('setupConnection', () => {

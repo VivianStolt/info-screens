@@ -84,6 +84,7 @@
 	color: var(--text);
 	font: inherit;
 	font-size: var(--f-size-16);
+	overflow-wrap: anywhere;
 }
 
 .driver-table__edit {
