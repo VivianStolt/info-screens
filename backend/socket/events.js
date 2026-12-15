@@ -21,11 +21,8 @@ function initConnections(io) {
 			io.to('public').emit('state:change', stateManager.getState());
 		});
 
-		registerFrontDesk(io, socket);
-		registerLapLineTracker(io, socket);
-
 		socket.on('setupConnection', (station) => {
-			setupConnection(socket, station);
+			setupConnection(io, socket);
 		});
 
 		console.log(`[SERVER]: Client connected: ${socket.id}`);
@@ -33,7 +30,8 @@ function initConnections(io) {
 }
 
 function setupConnection(io, socket) {
-	const station = socket.handshake.auth?.station;
+	const station = socket?.handshake.auth?.station;
+	console.log(`[SERVER]: ${socket.id} is trying to connect to ${station}...`);
 
 	if (typeof station !== 'string') return;
 
@@ -47,6 +45,9 @@ function setupConnection(io, socket) {
 			break;
 		case '/race-control':
 			registerRaceControl(io, socket);
+			break;
+		case '/lap-line-tracker':
+			registerLapLineTracker(io, socket);
 			break;
 	}
 
@@ -101,7 +102,7 @@ function registerFrontDesk(io, socket) {
 }
 
 function registerLapLineTracker(io, socket) {
-	onRequest(socket, 'laplinetracker:addLap', (driverId) => {
+	onRequest(socket, 'lap-line-tracker:addLap', (driverId) => {
 		laplinetracker.addLap(driverId);
 
 		io.to('public').emit('state:change', stateManager.getState());
