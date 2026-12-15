@@ -13,6 +13,11 @@
 	min-width: 0;
 }
 
+ul {
+	list-style: none;
+	padding-left: 0;
+}
+
 .lap-line-tracker__buttons {
 	grid-area: buttons;
 	display: grid;
