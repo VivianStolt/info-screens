@@ -1,0 +1,10 @@
+.lap-line-tracker__lap-button {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: var(--space-16);
+	padding: var(--space-16) var(--space-20);
+	border: 2px solid var(--mode, var(--border));
+	border-radius: var(--radius-16);
+	background: var(--card-bg);
+}
