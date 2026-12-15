@@ -1,4 +1,4 @@
-import { RACE_DURATION_MS } from './config/constants.js';
+import { MAX_LAP_HISTORY, RACE_DURATION_MS } from './config/constants.js';
 
 const state = {
 	raceMode: 'danger',
@@ -39,9 +39,32 @@ export function editDriver(session, driver, newName) {
 }
 
 export function addLap(session, driver) {
-	const index = session.drivers.indexOf(driver);
+	if (!session?.drivers?.includes(driver)) {
+		throw new Error(`[SERVER]: Driver is not part of session ${session.id}`);
+	}
 
-	session.drivers[index].laps.push(Date.now());
+	const now = performance.now();
+
+	// First call starts the driver's timer; it doesn't complete a lap.
+	if (driver.lastLap == null) {
+		driver.lastLap = now;
+		return;
+	}
+
+	const lapTime = now - driver.lastLap;
+	driver.lastLap = now;
+	driver.laps.push(lapTime);
+
+	session.latestLaps.push({
+		car: driver.car,
+		time: lapTime,
+		amount: driver.laps.length,
+	});
+
+	// Remove oldest time(s)
+	if (session.latestLaps.length > MAX_LAP_HISTORY) {
+		session.latestLaps.splice(0, session.latestLaps.length - MAX_LAP_HISTORY);
+	}
 }
 
 export function getSessionById(id) {

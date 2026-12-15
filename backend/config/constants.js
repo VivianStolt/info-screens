@@ -21,6 +21,7 @@ export const RACE_DURATION_MS =
 		? 1 * 60 * 1000 /* 1min */
 		: 10 * 60 * 1000; /* 10min */
 export const RACE_DURATION_MINUTES = RACE_DURATION_MS / 60000;
+export const MAX_LAP_HISTORY = 8;
 export const ACCESS_KEYS = {
 	'/front-desk': 'RECEPTIONIST_KEY',
 	'/lap-line-tracker': 'OBSERVER_KEY',
