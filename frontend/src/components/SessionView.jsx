@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { MAX_NAME_LENGTH } from '../config/constants.js';
 import { AddDriverIcon } from '../icons/AddDriverIcon.jsx';
 import { BinIcon } from '../icons/BinIcon.jsx';
 import { CloseIcon } from '../icons/CloseIcon.jsx';
@@ -70,6 +71,7 @@ export const SessionView = ({
 								name="edit-driver"
 								variant="bare"
 								placeholder={driver.name}
+								maxLength={MAX_NAME_LENGTH}
 								hideLabel
 							>
 								New name for car {driver.car}
@@ -129,6 +131,7 @@ export const SessionView = ({
 							name="driver"
 							variant="bare"
 							placeholder="Add driver"
+							maxLength={MAX_NAME_LENGTH}
 							hideLabel
 							icon={<AddDriverIcon />}
 						>
