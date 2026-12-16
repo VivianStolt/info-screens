@@ -1,5 +1,7 @@
 # Beachside Racetrack
 
+An MVP for a web-based real-time racing system implemented using Node.js, Socket.io and React.
+
 <img src="images/Front-Desk.png" width="30%" align="left"/>  
 <img src="images/Home-Screen-Public.png" width="30%" align="left"/>  
 <img src="images/Next-Race-Proceed.png" width="30%" align="top"/>
@@ -7,7 +9,7 @@
 
 ## Prerequisites
 
-- Node 26.x
+- [Node 26.x](https://nodejs.org/en)
 
 ## Quickstart
 
