@@ -101,7 +101,7 @@ export const LapLineTracker = () => {
 											{lap.car}
 										</Text>
 										<Text Tag="span" variant="label">
-											Lap {lap.amount}
+											{lap.time === 0.0 ? 'START' : `Lap ${lap.amount}`}
 										</Text>
 									</div>
 
@@ -110,7 +110,7 @@ export const LapLineTracker = () => {
 										className="lap-line-tracker__lap-time"
 										variant="label"
 									>
-										{formatTimeMs(lap.time)}
+										{lap.time === 0.0 ? '' : `${formatTimeMs(lap.time)}`}
 									</Text>
 								</div>
 							)}
