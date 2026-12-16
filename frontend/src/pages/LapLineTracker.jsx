@@ -43,7 +43,7 @@ export const LapLineTracker = () => {
 				key={carNumber}
 				role="radio"
 				onClick={() => onAddLap(driver.car)}
-				disabled={state?.raceMode !== 'safe' || !driver}
+				disabled={!driver || ['danger', 'finish'].includes(state?.raceMode)}
 				align="center"
 				className={`lap-line-tracker__lap-button`}
 			>
