@@ -40,7 +40,7 @@ A race day goes in this order: the Receptionist adds the sessions on Front Desk,
 
 | Landscape                                                                                                              | Portrait                                                                                    | Session Ended                                                                                                                     |
 | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| <img src="../images/Lap-Line-Tracker-Progress" alt="Lap-line Tracker in landscape: one large button per car" width="100%"> | <img src="../images/Lap-Line-Tracker-Portrait" alt="Lap-line Tracker in portrait" width="100%"> | <img src="../images/Lap-Line-Tracker-Finished" alt="Lap-line Tracker after the session has ended: lap timing is closed" width="100%"> |
+| <img src="../images/Lap-Line-Tracker-Progress.png" alt="Lap-line Tracker in landscape: one large button per car" width="100%"> | <img src="../images/Lap-Line-Tracker-Portrait.png" alt="Lap-line Tracker in portrait" width="100%"> | <img src="../images/Lap-Line-Tracker-Finished.png" alt="Lap-line Tracker after the session has ended: lap timing is closed" width="100%"> |
 
 1. Press a car's button every time the car crosses the lap line.
 2. The first press starts lap 1. Every press after that records a lap time and starts the next lap.
@@ -54,11 +54,11 @@ The public screens need no login. Each one has a **Full Screen**. Press **Esc** 
 
 #### Leader Board
 
-<img src="../images/Leader-Board-Progress" alt="Leader Board during the race: drivers ordered by fastest lap, remaining time and current mode" width="100%">
+<img src="../images/Leader-Board-Progress.png" alt="Leader Board during the race: drivers ordered by fastest lap, remaining time and current mode" width="100%">
 
 Shows the drivers ordered by fastest lap, with car number, name, fastest lap and current lap. The remaining time and the current mode are always visible.
 
-<img src="../images/Leader-Board-Finished" alt="Leader Board after the session: the results of the previous race" width="100%">
+<img src="../images/Leader-Board-Finished.png" alt="Leader Board after the session: the results of the previous race" width="100%">
 
 After the session ends, the results stay on the screen until the next race starts.
 
