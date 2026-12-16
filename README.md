@@ -1,8 +1,9 @@
 # Beachside Racetrack
 
-<img src="images/Front-Desk.png" width="25%" align="left"/>  
-<img src="images/Home-Screen-Public.png" width="40%" align="left"/>  
-<img src="images/Next-Race-Proceed.png" width="25%" align="top"/>
+<img src="images/Front-Desk.png" width="30%" align="left"/>  
+<img src="images/Home-Screen-Public.png" width="30%" align="left"/>  
+<img src="images/Next-Race-Proceed.png" width="30%" align="top"/>
+
 
 ## Prerequisites
 
