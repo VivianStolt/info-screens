@@ -48,6 +48,12 @@ export function addLap(session, driver) {
 	// First call starts the driver's timer; it doesn't complete a lap.
 	if (driver.lastLap == null) {
 		driver.lastLap = now;
+
+		session.latestLaps.push({
+			car: driver.car,
+			time: 0.0,
+			amount: driver.laps.length,
+		});
 		return;
 	}
 

@@ -43,7 +43,7 @@ export const LapLineTracker = () => {
 				key={carNumber}
 				role="radio"
 				onClick={() => onAddLap(driver.car)}
-				disabled={state?.raceMode !== 'safe' || !driver}
+				disabled={!driver || ['danger', 'finish'].includes(state?.raceMode)}
 				align="center"
 				className={`lap-line-tracker__lap-button`}
 			>
@@ -101,7 +101,7 @@ export const LapLineTracker = () => {
 											{lap.car}
 										</Text>
 										<Text Tag="span" variant="label">
-											Lap {lap.amount}
+											{lap.time === 0.0 ? 'START' : `Lap ${lap.amount}`}
 										</Text>
 									</div>
 
@@ -110,7 +110,7 @@ export const LapLineTracker = () => {
 										className="lap-line-tracker__lap-time"
 										variant="label"
 									>
-										{formatTimeMs(lap.time)}
+										{lap.time === 0.0 ? '' : `${formatTimeMs(lap.time)}`}
 									</Text>
 								</div>
 							)}
