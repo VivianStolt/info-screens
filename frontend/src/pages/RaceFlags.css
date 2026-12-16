@@ -5,6 +5,15 @@
 	inset: 0;
 }
 
+.flag--squircle {
+	position: relative;
+	display: block;
+	width: 10rem;
+	aspect-ratio: 1;
+	border-radius: 25%;
+	background-color: var(--green);
+}
+
 .flag--safe {
 	background-color: var(--green);
 }
